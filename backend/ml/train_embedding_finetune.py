@@ -165,7 +165,11 @@ def run_training(
     artifact_dir.mkdir(parents=True, exist_ok=True)
 
     settings = get_settings()
-    tracking_uri = Path(settings.MLFLOW_TRACKING_URI).resolve().as_uri()
+    raw_uri = (settings.MLFLOW_TRACKING_URI or "").strip()
+    if "://" in raw_uri:
+        tracking_uri = raw_uri
+    else:
+        tracking_uri = f"sqlite:///{(Path(raw_uri).resolve() / 'mlflow.db').as_posix()}" if raw_uri else f"sqlite:///{(BACKEND_DIR / 'mlflow.db').as_posix()}"
     mlflow.set_tracking_uri(tracking_uri)
     mlflow.set_experiment(cfg.get("experiment_name") or settings.MLFLOW_EXPERIMENT_NAME)
 

@@ -1,28 +1,25 @@
 # ArogyaMitra Frontend
 
-React + Vite + Tailwind CSS frontend for the **ArogyaMitra** AI-Powered Fitness and Health Coaching Platform.
+React + Vite + Tailwind CSS SPA for **ArogyaMitra**.
 
-## Prerequisites
-- Node.js 18+ and npm
-- Running ArogyaMitra FastAPI backend at `http://localhost:8000` (API prefix `/api/v1`)
-
-## Setup & Run
+## Local Setup & Run
 
 ```bash
 cd frontend
 npm install
 cp .env.example .env
-npm run dev
+npm run dev -- --host 127.0.0.1 --port 5173
 ```
 
-The Vite development server starts at `http://localhost:5173`.
-
-## Production Build
+## Production Build & Tests
 
 ```bash
+npm test
 npm run build
-npm run preview
 ```
 
-## Environment Variables
-- `VITE_API_BASE_URL`: Backend REST API base URL (default: `http://localhost:8000/api/v1`)
+## Vercel Deployment
+
+- Set **Root Directory** to `frontend` in Vercel (`frontend/vercel.json` handles SPA client-side routing).
+- Configure `VITE_API_BASE_URL` in Vercel Environment Variables to your deployed Render backend API URL (e.g. `https://<your-render-service>.onrender.com/api/v1`).
+- Ensure your Render backend `CORS_ORIGINS` and `FRONTEND_URL` include your Vercel deployment URL.

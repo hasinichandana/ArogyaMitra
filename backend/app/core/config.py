@@ -73,7 +73,7 @@ class Settings(BaseSettings):
     RAG_CHUNK_SIZE: int = 500
     RAG_CHUNK_OVERLAP: int = 80
     RAG_TOP_K: int = 4
-    MLFLOW_TRACKING_URI: str = str((BACKEND_DIR / "mlruns").as_posix())
+    MLFLOW_TRACKING_URI: str = f"sqlite:///{(BACKEND_DIR / 'mlflow.db').as_posix()}"
     MLFLOW_EXPERIMENT_NAME: str = "arogyamitra-domain-embeddings"
 
     def get_cors_origins(self) -> List[str]:

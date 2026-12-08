@@ -3,11 +3,12 @@ global:
   evaluation_interval: 15s
 
 scrape_configs:
+  # Local FastAPI backend (replace target with your Render service host for remote scraping)
   - job_name: "arogyamitra-backend"
     metrics_path: "/metrics"
     static_configs:
-      - targets: ["backend:8000"]
+      - targets: ["localhost:8000"]
 
   - job_name: "prometheus"
     static_configs:
-      - targets: ["prometheus:9090"]
+      - targets: ["localhost:9090"]

@@ -35,9 +35,14 @@ def test_finetuning_dataset_preparation_has_no_group_leakage():
 def test_mlflow_local_tracking_logs_params_metrics_and_artifact(tmp_path):
     import mlflow
 
-    tracking_uri = (tmp_path / "mlruns").as_uri()
+    tracking_uri = f"sqlite:///{(tmp_path / 'mlflow.db').as_posix()}"
+    artifact_root = (tmp_path / "mlartifacts").as_uri()
     mlflow.set_tracking_uri(tracking_uri)
-    mlflow.set_experiment("arogyamitra-test-exp")
+    exp_name = "arogyamitra-test-exp"
+    if mlflow.get_experiment_by_name(exp_name) is None:
+        mlflow.create_experiment(exp_name, artifact_location=artifact_root)
+    mlflow.set_experiment(exp_name)
+
     artifact_file = tmp_path / "eval.json"
     artifact_file.write_text(json.dumps({"recall_at_1": 0.91}), encoding="utf-8")
 
@@ -50,3 +55,4 @@ def test_mlflow_local_tracking_logs_params_metrics_and_artifact(tmp_path):
     logged = mlflow.get_run(run_id)
     assert logged.data.params["base_model"] == "sentence-transformers/all-MiniLM-L6-v2"
     assert logged.data.metrics["recall_at_1"] == 0.91
+    assert (tmp_path / "mlartifacts").exists()
