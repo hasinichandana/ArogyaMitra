@@ -1,6 +1,10 @@
 """SQLAlchemy database engine, session management, and initialization."""
 
+from contextlib import contextmanager
+import os
 from pathlib import Path
+import tempfile
+import time
 from typing import Generator
 
 from sqlalchemy import create_engine, event
@@ -40,10 +44,10 @@ def _build_engine(database_url: str) -> Engine:
         @event.listens_for(engine, "connect")
         def _set_sqlite_pragma(dbapi_connection, _connection_record) -> None:
             cursor = dbapi_connection.cursor()
+            cursor.execute("PRAGMA busy_timeout=15000")
             cursor.execute("PRAGMA foreign_keys=ON")
             cursor.execute("PRAGMA journal_mode=WAL")
             cursor.execute("PRAGMA synchronous=NORMAL")
-            cursor.execute("PRAGMA busy_timeout=15000")
             cursor.execute("PRAGMA temp_store=MEMORY")
             cursor.execute("PRAGMA cache_size=-32000")
             cursor.close()
@@ -178,10 +182,52 @@ def _migrate_sqlite_columns(target_engine: Engine) -> None:
             )
 
 
+@contextmanager
+def startup_lock(lock_name: str = "arogyamitra_startup.lock") -> Generator[None, None, None]:
+    """Serialize multi-worker SQLite/ChromaDB cold initialization across processes."""
+    lock_path = Path(tempfile.gettempdir()) / lock_name
+    lock_path.parent.mkdir(parents=True, exist_ok=True)
+    fd = os.open(str(lock_path), os.O_CREAT | os.O_RDWR, 0o644)
+    try:
+        if os.name == "nt":
+            import msvcrt
+
+            deadline = time.monotonic() + 30.0
+            while True:
+                try:
+                    os.lseek(fd, 0, os.SEEK_SET)
+                    msvcrt.locking(fd, msvcrt.LK_NBLCK, 1)
+                    break
+                except OSError:
+                    if time.monotonic() >= deadline:
+                        raise
+                    time.sleep(0.05)
+        else:
+            import fcntl
+
+            fcntl.flock(fd, fcntl.LOCK_EX)
+        yield
+    finally:
+        try:
+            if os.name == "nt":
+                import msvcrt
+
+                os.lseek(fd, 0, os.SEEK_SET)
+                msvcrt.locking(fd, msvcrt.LK_UNLCK, 1)
+            else:
+                import fcntl
+
+                fcntl.flock(fd, fcntl.LOCK_UN)
+        except OSError:
+            pass
+        os.close(fd)
+
+
 def init_db(target_engine: Engine | None = None) -> None:
     """Create all database tables and apply safe SQLite column additions."""
     from app.database import models  # noqa: F401 - ensure all models are registered
 
     resolved_engine = target_engine or engine
-    Base.metadata.create_all(bind=resolved_engine)
-    _migrate_sqlite_columns(resolved_engine)
+    with startup_lock("arogyamitra_db_init.lock"):
+        Base.metadata.create_all(bind=resolved_engine)
+        _migrate_sqlite_columns(resolved_engine)

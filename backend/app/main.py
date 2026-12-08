@@ -27,7 +27,7 @@ from app.api.routes import (
 )
 from app.core.config import get_settings
 from app.core.metrics import metrics_router, prometheus_metrics_middleware
-from app.database.database import SessionLocal, init_db
+from app.database.database import SessionLocal, init_db, startup_lock
 from app.database.seed import seed_reference_data
 from app.services.rag_service import get_rag_service
 from app.utils.responses import AppError, error_response, success_response
@@ -38,23 +38,24 @@ settings = get_settings()
 
 @asynccontextmanager
 async def lifespan(_app: FastAPI):
-    """Initialize SQLite tables, seed datasets, and ensure RAG vector store on startup."""
-    init_db()
-    db = SessionLocal()
-    try:
-        seeded = seed_reference_data(db)
-        if seeded["food_items_added"] or seeded["mess_menu_added"]:
-            logger.info("Seeded reference data: %s", seeded)
-    finally:
-        db.close()
+    """Initialize SQLite tables, seed datasets, and ensure RAG vector store safely across workers."""
+    with startup_lock("arogyamitra_lifespan.lock"):
+        init_db()
+        db = SessionLocal()
+        try:
+            seeded = seed_reference_data(db)
+            if seeded["food_items_added"] or seeded["mess_menu_added"]:
+                logger.info("Seeded reference data: %s", seeded)
+        finally:
+            db.close()
 
-    try:
-        rag = get_rag_service()
-        if not rag.vector_store.is_initialized():
-            indexed = rag.index_knowledge_base(force_rebuild=False)
-            logger.info("Initialized %s RAG collection with %d chunks", settings.VECTOR_STORE, indexed)
-    except Exception as exc:
-        logger.warning("Deferred RAG initialization during startup: %s", exc)
+        try:
+            rag = get_rag_service()
+            if not rag.vector_store.is_initialized():
+                indexed = rag.index_knowledge_base(force_rebuild=False)
+                logger.info("Initialized %s RAG collection with %d chunks", settings.VECTOR_STORE, indexed)
+        except Exception as exc:
+            logger.warning("Deferred RAG initialization during startup: %s", exc)
     yield
 
 

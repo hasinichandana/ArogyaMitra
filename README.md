@@ -98,17 +98,18 @@ A free-tier Blueprint is provided in [`render.yaml`](render.yaml) and [`backend/
 > **Important Ephemeral Storage Warning:** On Render's **Free** Web Service tier, local filesystem storage is **ephemeral** (persistent disks are paid add-ons and are omitted). SQLite (`/tmp/arogyamitra.db`), ChromaDB (`/tmp/vector_store_data`), and MLflow (`/tmp/mlflow.db`) will reset whenever the free service sleeps due to inactivity, restarts, or redeploys. Reference food/exercise catalogs and ChromaDB RAG knowledge automatically re-seed on cold startup, while user accounts and logs are temporary across restarts unless an external database is added later.
 
 1. Create a new **Free Web Service** (or Blueprint) in the Render Dashboard pointing to this GitHub repository with Root Directory `backend`.
-2. Build Command:
+2. Python Version: Pinned to `3.12.11` via `.python-version` (`backend/.python-version`) and `PYTHON_VERSION=3.12.11` in `render.yaml` to avoid Python 3.14 wheel/compatibility issues.
+3. Build Command:
    ```bash
    pip install --index-url https://download.pytorch.org/whl/cpu torch && pip install -r requirements.txt
    ```
-3. Start Command (binds to `0.0.0.0:$PORT`):
+4. Start Command (binds to `0.0.0.0:$PORT` with 1 worker to fit comfortably inside Render Free's 512 MB RAM ceiling):
    ```bash
-   gunicorn app.main:app -k uvicorn.workers.UvicornWorker --bind 0.0.0.0:$PORT --workers 2 --timeout 120
+   gunicorn app.main:app -k uvicorn.workers.UvicornWorker --bind 0.0.0.0:$PORT --workers 1 --timeout 120
    ```
-   *(Tip: Render's Free tier provides 512 MB RAM; if a burst or cold ChromaDB initialization approaches the 512 MB cap, switching `--workers 2` to `--workers 1` in Render Dashboard halves memory overhead.)*
-4. Health Check Path: `/api/v1/health`
-5. Configure Environment Variables in Render Dashboard (never commit secrets to Git):
+5. Health Check Path: `/api/v1/health`
+6. Configure Environment Variables in Render Dashboard (never commit secrets to Git; if upgrading an existing service, verify `DATABASE_URL` and `VECTOR_STORE_DIR` are updated from `/var/data` to `/tmp`):
+   - `PYTHON_VERSION=3.12.11`
    - `ENVIRONMENT=production`
    - `GROQ_API_KEY=<your-groq-api-key>`
    - `GROQ_MODEL=openai/gpt-oss-120b`
