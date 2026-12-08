@@ -2,25 +2,24 @@ services:
   - type: web
     name: arogyamitra-backend
     runtime: python
+    plan: free
     rootDir: backend
     buildCommand: pip install --index-url https://download.pytorch.org/whl/cpu torch && pip install -r requirements.txt
     startCommand: gunicorn app.main:app -k uvicorn.workers.UvicornWorker --bind 0.0.0.0:$PORT --workers 2 --timeout 120
     healthCheckPath: /api/v1/health
-    disk:
-      name: arogyamitra-data
-      mountPath: /var/data
-      sizeGB: 1
+    # NOTE: Render Free Web Services use ephemeral storage (/tmp).
+    # SQLite, ChromaDB, and MLflow data will reset when the instance sleeps, restarts, or redeploys.
     envVars:
       - key: ENVIRONMENT
         value: production
       - key: DATABASE_URL
-        value: sqlite:////var/data/arogyamitra.db
+        value: sqlite:////tmp/arogyamitra.db
       - key: VECTOR_STORE_DIR
-        value: /var/data/vector_store_data
+        value: /tmp/vector_store_data
       - key: VECTOR_STORE
         value: chromadb
       - key: MLFLOW_TRACKING_URI
-        value: sqlite:////var/data/mlflow.db
+        value: sqlite:////tmp/mlflow.db
       - key: EMBEDDING_MODEL
         value: sentence-transformers/all-MiniLM-L6-v2
       - key: GROQ_MODEL

@@ -31,8 +31,8 @@ cd backend
 pytest -v
 ```
 
-## Render Production Deployment
+## Render Free-Tier Production Deployment
 
-- See root `render.yaml` and `backend/render.yaml`.
-- Attach a Render Persistent Disk at `/var/data` (requires a paid Render Starter+ Web Service plan) so SQLite (`/var/data/arogyamitra.db`), ChromaDB (`/var/data/vector_store_data`), and MLflow (`/var/data/mlflow.db`) persist across restarts and deploys.
+- See root `render.yaml` and `backend/render.yaml` (`plan: free`).
+- On Render's Free tier, persistent disks are not attached; SQLite (`sqlite:////tmp/arogyamitra.db`), ChromaDB (`/tmp/vector_store_data`), and MLflow (`sqlite:////tmp/mlflow.db`) use the ephemeral `/tmp` filesystem and reset on instance sleep, restart, or redeploy (reference datasets and RAG knowledge re-seed automatically on startup).
 - Set secrets (`GROQ_API_KEY`, `JWT_SECRET_KEY`, `FRONTEND_URL`, `CORS_ORIGINS`, and optional `SMTP_*`) directly in the Render Dashboard.

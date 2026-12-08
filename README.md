@@ -90,35 +90,35 @@ npm run dev -- --host 127.0.0.1 --port 5173
 
 ---
 
-## Production Deployment: Render (Backend) + Vercel (Frontend)
+## Free Production Deployment: Render (Backend) + Vercel (Frontend)
 
-### Step 1: Deploy Backend on Render
-A Blueprint is provided in [`render.yaml`](render.yaml) and [`backend/render.yaml`](backend/render.yaml).
+### Step 1: Deploy Backend on Render (Free Tier)
+A free-tier Blueprint is provided in [`render.yaml`](render.yaml) and [`backend/render.yaml`](backend/render.yaml) (`plan: free`, no paid disk).
 
-> **Important Persistence Note:** SQLite (`arogyamitra.db`) and ChromaDB (`vector_store_data/`) require **non-ephemeral storage**. Render Persistent Disks mounted at `/var/data` (`DATABASE_URL=sqlite:////var/data/arogyamitra.db`, `VECTOR_STORE_DIR=/var/data/vector_store_data`, `MLFLOW_TRACKING_URI=sqlite:////var/data/mlflow.db`) require a **paid Render Web Service plan** (Starter or higher). On Render's Free tier, local disk storage is ephemeral and resets on sleep or redeploy.
+> **Important Ephemeral Storage Warning:** On Render's **Free** Web Service tier, local filesystem storage is **ephemeral** (persistent disks are paid add-ons and are omitted). SQLite (`/tmp/arogyamitra.db`), ChromaDB (`/tmp/vector_store_data`), and MLflow (`/tmp/mlflow.db`) will reset whenever the free service sleeps due to inactivity, restarts, or redeploys. Reference food/exercise catalogs and ChromaDB RAG knowledge automatically re-seed on cold startup, while user accounts and logs are temporary across restarts unless an external database is added later.
 
-1. Create a new Web Service (or Blueprint) in the Render Dashboard pointing to this GitHub repository with Root Directory `backend`.
+1. Create a new **Free Web Service** (or Blueprint) in the Render Dashboard pointing to this GitHub repository with Root Directory `backend`.
 2. Build Command:
    ```bash
    pip install --index-url https://download.pytorch.org/whl/cpu torch && pip install -r requirements.txt
    ```
-3. Start Command:
+3. Start Command (binds to `0.0.0.0:$PORT`):
    ```bash
    gunicorn app.main:app -k uvicorn.workers.UvicornWorker --bind 0.0.0.0:$PORT --workers 2 --timeout 120
    ```
+   *(Tip: Render's Free tier provides 512 MB RAM; if a burst or cold ChromaDB initialization approaches the 512 MB cap, switching `--workers 2` to `--workers 1` in Render Dashboard halves memory overhead.)*
 4. Health Check Path: `/api/v1/health`
-5. Attach Persistent Disk at mount path `/var/data`.
-6. Configure secret Environment Variables in Render Dashboard (never commit secrets to Git):
+5. Configure Environment Variables in Render Dashboard (never commit secrets to Git):
    - `ENVIRONMENT=production`
    - `GROQ_API_KEY=<your-groq-api-key>`
    - `GROQ_MODEL=openai/gpt-oss-120b`
    - `GROQ_WHISPER_MODEL=whisper-large-v3-turbo`
    - `GROQ_VISION_MODEL=qwen/qwen3.8-27b`
    - `JWT_SECRET_KEY=<generated-high-entropy-secret>`
-   - `DATABASE_URL=sqlite:////var/data/arogyamitra.db`
-   - `VECTOR_STORE_DIR=/var/data/vector_store_data`
+   - `DATABASE_URL=sqlite:////tmp/arogyamitra.db`
+   - `VECTOR_STORE_DIR=/tmp/vector_store_data`
    - `VECTOR_STORE=chromadb`
-   - `MLFLOW_TRACKING_URI=sqlite:////var/data/mlflow.db`
+   - `MLFLOW_TRACKING_URI=sqlite:////tmp/mlflow.db`
    - `FRONTEND_URL=https://<your-vercel-app>.vercel.app`
    - `CORS_ORIGINS=https://<your-vercel-app>.vercel.app`
    - Optional `SMTP_HOST`, `SMTP_PORT`, `SMTP_USERNAME`, `SMTP_PASSWORD`, `SMTP_FROM_EMAIL`, `SMTP_USE_TLS` for forgot-password emails.
