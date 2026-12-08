@@ -2,7 +2,7 @@
 
 import json
 import re
-from typing import Any, Dict, List
+from typing import Any, Dict, List, Optional
 
 from fastapi import status
 from sqlalchemy.orm import Session
@@ -32,7 +32,7 @@ def clean_mentor_reply(text: str) -> str:
 class ChatService:
     """Orchestrates RAG retrieval, profile context, conversation memory, and Groq replies."""
 
-    def __init__(self, groq_service: GroqService, rag_service: RAGService) -> None:
+    def __init__(self, groq_service: GroqService, rag_service: Optional[RAGService] = None) -> None:
         self.groq_service = groq_service
         self.rag_service = rag_service
 
@@ -95,7 +95,7 @@ class ChatService:
         }
 
         retrieved_chunks: List[Dict[str, Any]] = []
-        if include_rag:
+        if include_rag and self.rag_service is not None:
             retrieved_chunks = self.rag_service.retrieve(message_text)
 
         rag_section = ""

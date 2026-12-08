@@ -114,9 +114,8 @@ def get_chat_history(
     current_user: User = Depends(get_current_user),
     db: Session = Depends(get_db),
     groq_service: GroqService = Depends(get_groq_service),
-    rag_service: RAGService = Depends(get_rag_service),
 ):
-    service = ChatService(groq_service=groq_service, rag_service=rag_service)
+    service = ChatService(groq_service=groq_service, rag_service=None)
     history = service.list_history(db=db, user=current_user)
     return success_response(
         message="Chat history retrieved successfully",

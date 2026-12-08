@@ -1,7 +1,9 @@
 """Retrieval-Augmented Generation (RAG) indexing and retrieval service."""
 
+import gc
 import logging
 from pathlib import Path
+from threading import Lock
 from typing import Any, Dict, List, Optional
 
 from app.core.config import DATA_DIR, get_settings
@@ -72,10 +74,28 @@ class RAGService:
         settings = get_settings()
         self.settings = settings
         self.knowledge_dir = knowledge_dir or (DATA_DIR / "fitness_knowledge")
-        self.embedding_service = embedding_service or EmbeddingService()
-        self.vector_store = vector_store or create_vector_store(
-            settings.VECTOR_STORE, settings.VECTOR_STORE_DIR
-        )
+        self._embedding_service = embedding_service
+        self._vector_store = vector_store
+        self._prop_lock = Lock()
+        self._index_lock = Lock()
+
+    @property
+    def embedding_service(self) -> EmbeddingService:
+        if self._embedding_service is None:
+            with self._prop_lock:
+                if self._embedding_service is None:
+                    self._embedding_service = EmbeddingService()
+        return self._embedding_service
+
+    @property
+    def vector_store(self) -> BaseVectorStore:
+        if self._vector_store is None:
+            with self._prop_lock:
+                if self._vector_store is None:
+                    self._vector_store = create_vector_store(
+                        self.settings.VECTOR_STORE, self.settings.VECTOR_STORE_DIR
+                    )
+        return self._vector_store
 
     def load_knowledge_chunks(self) -> List[KnowledgeChunk]:
         """Read and chunk all markdown/text files in the fitness knowledge directory."""
@@ -108,21 +128,25 @@ class RAGService:
 
     def index_knowledge_base(self, force_rebuild: bool = False) -> int:
         """Index knowledge documents into the configured vector store. Returns chunk count."""
-        if self.vector_store.is_initialized() and not force_rebuild:
-            return 0
+        with self._index_lock:
+            if self.vector_store.is_initialized() and not force_rebuild:
+                return 0
 
-        chunks = self.load_knowledge_chunks()
-        if not chunks:
-            logger.warning("No fitness knowledge documents found in %s", self.knowledge_dir)
-            return 0
+            chunks = self.load_knowledge_chunks()
+            if not chunks:
+                logger.warning("No fitness knowledge documents found in %s", self.knowledge_dir)
+                return 0
 
-        if force_rebuild:
-            self.vector_store.clear()
+            if force_rebuild:
+                self.vector_store.clear()
 
-        embeddings = self.embedding_service.embed_texts([c.content for c in chunks])
-        self.vector_store.add_chunks(chunks, embeddings)
-        logger.info("Indexed %d fitness knowledge chunks into %s", len(chunks), self.settings.VECTOR_STORE)
-        return len(chunks)
+            embeddings = self.embedding_service.embed_texts([c.content for c in chunks])
+            self.vector_store.add_chunks(chunks, embeddings)
+            chunk_count = len(chunks)
+            del embeddings, chunks
+            gc.collect()
+            logger.info("Indexed %d fitness knowledge chunks into %s", chunk_count, self.settings.VECTOR_STORE)
+            return chunk_count
 
     def retrieve(
         self,
@@ -173,11 +197,14 @@ class RAGService:
 
 
 _rag_service: Optional[RAGService] = None
+_rag_singleton_lock = Lock()
 
 
 def get_rag_service() -> RAGService:
-    """Return singleton RAGService instance."""
+    """Return thread-safe singleton RAGService instance."""
     global _rag_service
     if _rag_service is None:
-        _rag_service = RAGService()
+        with _rag_singleton_lock:
+            if _rag_service is None:
+                _rag_service = RAGService()
     return _rag_service

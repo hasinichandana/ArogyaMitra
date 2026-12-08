@@ -1,6 +1,7 @@
 """FastAPI application entry point for ArogyaMitra backend."""
 
 from contextlib import asynccontextmanager
+import gc
 import logging
 
 from fastapi import FastAPI, HTTPException, Request, status
@@ -29,7 +30,6 @@ from app.core.config import get_settings
 from app.core.metrics import metrics_router, prometheus_metrics_middleware
 from app.database.database import SessionLocal, init_db, startup_lock
 from app.database.seed import seed_reference_data
-from app.services.rag_service import get_rag_service
 from app.utils.responses import AppError, error_response, success_response
 
 logger = logging.getLogger(__name__)
@@ -38,7 +38,7 @@ settings = get_settings()
 
 @asynccontextmanager
 async def lifespan(_app: FastAPI):
-    """Initialize SQLite tables, seed datasets, and ensure RAG vector store safely across workers."""
+    """Initialize SQLite tables and seed datasets cleanly; defer heavy RAG/ML loading until first use."""
     with startup_lock("arogyamitra_lifespan.lock"):
         init_db()
         db = SessionLocal()
@@ -48,14 +48,7 @@ async def lifespan(_app: FastAPI):
                 logger.info("Seeded reference data: %s", seeded)
         finally:
             db.close()
-
-        try:
-            rag = get_rag_service()
-            if not rag.vector_store.is_initialized():
-                indexed = rag.index_knowledge_base(force_rebuild=False)
-                logger.info("Initialized %s RAG collection with %d chunks", settings.VECTOR_STORE, indexed)
-        except Exception as exc:
-            logger.warning("Deferred RAG initialization during startup: %s", exc)
+        gc.collect()
     yield
 
 

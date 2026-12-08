@@ -165,3 +165,47 @@ def test_chromadb_persistence_across_restart_and_metadata_filtering(tmp_path: Pa
     workout_hits = rag_2.retrieve("squat knee depth", top_k=2, source="exercise_instructions.md")
     assert len(workout_hits) >= 1
     assert all(hit["source"] == "exercise_instructions.md" for hit in workout_hits)
+
+
+def test_rag_startup_deferral_and_chromadb_no_default_embedding_function(tmp_path: Path):
+    import inspect
+    import app.main as app_main
+
+    # Startup lifespan must not eagerly invoke RAG indexing on cold boot
+    assert "index_knowledge_base" not in inspect.getsource(app_main.lifespan)
+    assert "get_rag_service" not in inspect.getsource(app_main.lifespan)
+
+    # ChromaVectorStore must pass embedding_function=None to avoid loading duplicate ONNX models
+    store = ChromaVectorStore(tmp_path / "no_default_ef")
+    col = store._get_collection()
+    assert getattr(col, "_embedding_function", None) is None
+
+
+def test_onnx_embedding_backend_without_pytorch(tmp_path: Path):
+    import numpy as np
+    from unittest.mock import MagicMock
+    from app.services.embedding_service import EmbeddingService
+
+    svc = EmbeddingService(model_name="sentence-transformers/all-MiniLM-L6-v2")
+    fake_enc = MagicMock()
+    fake_enc.ids = [101, 2023, 102]
+    fake_enc.attention_mask = [1, 1, 1]
+    fake_enc.type_ids = [0, 0, 0]
+
+    fake_tok = MagicMock()
+    fake_tok.encode_batch.return_value = [fake_enc]
+
+    fake_sess = MagicMock()
+    # Shape (batch=1, seq=3, hidden=4)
+    fake_sess.run.return_value = [np.array([[[1.0, 0.0, 0.0, 0.0], [1.0, 2.0, 0.0, 0.0], [1.0, 1.0, 0.0, 0.0]]], dtype=np.float32)]
+
+    svc._tokenizer = fake_tok
+    svc._model = fake_sess
+    svc._onnx_input_names = {"input_ids", "attention_mask", "token_type_ids"}
+    svc._backend = "onnx"
+
+    vec = svc.embed_query("protein intake")
+    assert vec.shape == (4,)
+    assert vec.dtype == np.float32
+    assert abs(float(np.linalg.norm(vec)) - 1.0) < 1e-5
+    fake_sess.run.assert_called_once()

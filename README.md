@@ -103,14 +103,15 @@ A free-tier Blueprint is provided in [`render.yaml`](render.yaml) and [`backend/
    ```bash
    pip install --index-url https://download.pytorch.org/whl/cpu torch && pip install -r requirements.txt
    ```
-4. Start Command (binds to `0.0.0.0:$PORT` with 1 worker to fit comfortably inside Render Free's 512 MB RAM ceiling):
+4. Start Command (binds to `0.0.0.0:$PORT` with 1 worker via both CLI flag and `backend/gunicorn.conf.py` to stay safe under Render Free's 512 MB RAM ceiling; if upgrading an existing service, verify Render Dashboard **Settings -> Build & Deploy -> Start Command** does not override this with `--workers 2`):
    ```bash
-   gunicorn app.main:app -k uvicorn.workers.UvicornWorker --bind 0.0.0.0:$PORT --workers 1 --timeout 120
+   gunicorn app.main:app -c gunicorn.conf.py -k uvicorn.workers.UvicornWorker --bind 0.0.0.0:$PORT --workers 1 --timeout 120
    ```
 5. Health Check Path: `/api/v1/health`
 6. Configure Environment Variables in Render Dashboard (never commit secrets to Git; if upgrading an existing service, verify `DATABASE_URL` and `VECTOR_STORE_DIR` are updated from `/var/data` to `/tmp`):
    - `PYTHON_VERSION=3.12.11`
    - `ENVIRONMENT=production`
+   - `WEB_CONCURRENCY=1`
    - `GROQ_API_KEY=<your-groq-api-key>`
    - `GROQ_MODEL=openai/gpt-oss-120b`
    - `GROQ_WHISPER_MODEL=whisper-large-v3-turbo`

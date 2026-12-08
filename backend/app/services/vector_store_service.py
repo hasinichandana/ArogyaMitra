@@ -1,12 +1,15 @@
 """Configurable persistent vector store using ChromaDB (primary) and FAISS (optional)."""
 
+from __future__ import annotations
+
 import json
 from abc import ABC, abstractmethod
 from dataclasses import asdict, dataclass
 from pathlib import Path
-from typing import Any, Dict, List, Optional
+from typing import TYPE_CHECKING, Any, Dict, List, Optional
 
-import numpy as np
+if TYPE_CHECKING:
+    import numpy as np
 
 
 @dataclass
@@ -58,9 +61,13 @@ class ChromaVectorStore(BaseVectorStore):
     def _get_client(self):
         if self._client is None:
             import chromadb
+            from chromadb.config import Settings as ChromaSettings
 
             self.store_dir.mkdir(parents=True, exist_ok=True)
-            self._client = chromadb.PersistentClient(path=str(self.store_dir))
+            self._client = chromadb.PersistentClient(
+                path=str(self.store_dir),
+                settings=ChromaSettings(anonymized_telemetry=False),
+            )
         return self._client
 
     def _get_collection(self):
@@ -68,6 +75,7 @@ class ChromaVectorStore(BaseVectorStore):
         return client.get_or_create_collection(
             name=self.COLLECTION_NAME,
             metadata={"hnsw:space": "cosine"},
+            embedding_function=None,
         )
 
     def is_initialized(self) -> bool:
@@ -180,6 +188,7 @@ class FaissVectorStore(BaseVectorStore):
     def add_chunks(self, chunks: List[KnowledgeChunk], embeddings: np.ndarray) -> None:
         if not chunks or embeddings.size == 0:
             return
+        import numpy as np
         import faiss
 
         self.store_dir.mkdir(parents=True, exist_ok=True)
@@ -200,6 +209,7 @@ class FaissVectorStore(BaseVectorStore):
             return True
         if not self.is_initialized():
             return False
+        import numpy as np
         import faiss
 
         self._index = faiss.read_index(str(self.index_path))
@@ -215,6 +225,8 @@ class FaissVectorStore(BaseVectorStore):
     ) -> List[KnowledgeChunk]:
         if not self._ensure_loaded():
             return []
+        import numpy as np
+
         q = np.ascontiguousarray(query_embedding.reshape(1, -1), dtype=np.float32)
         k = len(self._chunks) if where else min(top_k, len(self._chunks))
         scores, indices = self._index.search(q, k)
