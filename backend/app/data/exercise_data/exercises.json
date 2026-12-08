@@ -1,0 +1,572 @@
+[
+  {
+    "slug": "bodyweight-squat",
+    "name": "Bodyweight Squat",
+    "category": "Legs",
+    "target_muscle": "Quadriceps",
+    "secondary_muscles_json": [
+      "Glutes",
+      "Hamstrings",
+      "Core"
+    ],
+    "equipment": "Bodyweight",
+    "difficulty": "beginner",
+    "instructions": "Stand shoulder-width apart, brace core, lower hips back and down until thighs are parallel to the floor, drive through heels to stand.",
+    "aliases": "squat, air squat, squats",
+    "image_url": "/images/exercises/squat.webp",
+    "animation_url": "/images/exercises/squat.webp"
+  },
+  {
+    "slug": "sumo-squat",
+    "name": "Sumo Squat",
+    "category": "Glutes",
+    "target_muscle": "Glutes & Adductors",
+    "secondary_muscles_json": [
+      "Quadriceps",
+      "Core"
+    ],
+    "equipment": "Bodyweight",
+    "difficulty": "beginner",
+    "instructions": "Take a wide stance with toes angled outward at 45 degrees. Lower straight down keeping knees aligned with toes.",
+    "aliases": "wide squat, plie squat",
+    "image_url": "/images/exercises/sumo_squat.webp",
+    "animation_url": "/images/exercises/sumo_squat.webp"
+  },
+  {
+    "slug": "goblet-squat",
+    "name": "Goblet Squat",
+    "category": "Legs",
+    "target_muscle": "Quadriceps",
+    "secondary_muscles_json": [
+      "Glutes",
+      "Upper Back",
+      "Core"
+    ],
+    "equipment": "Dumbbell",
+    "difficulty": "intermediate",
+    "instructions": "Hold one dumbbell vertically against your chest with elbows tucked in. Squat deep while keeping torso upright.",
+    "aliases": "dumbbell goblet squat",
+    "image_url": "/images/exercises/goblet_squat.webp",
+    "animation_url": "/images/exercises/goblet_squat.webp"
+  },
+  {
+    "slug": "forward-lunge",
+    "name": "Forward / Walking Lunge",
+    "category": "Legs",
+    "target_muscle": "Quadriceps",
+    "secondary_muscles_json": [
+      "Glutes",
+      "Hamstrings",
+      "Calves"
+    ],
+    "equipment": "Bodyweight",
+    "difficulty": "beginner",
+    "instructions": "Step forward cleanly, lower back knee toward the floor at 90 degrees without letting the front knee cave inward, push back up.",
+    "aliases": "lunges, alternating lunge, walking lunge",
+    "image_url": "/images/exercises/lunge.webp",
+    "animation_url": "/images/exercises/lunge.webp"
+  },
+  {
+    "slug": "glute-bridge",
+    "name": "Glute Bridge",
+    "category": "Glutes",
+    "target_muscle": "Gluteus Maximus",
+    "secondary_muscles_json": [
+      "Hamstrings",
+      "Core"
+    ],
+    "equipment": "Bodyweight",
+    "difficulty": "beginner",
+    "instructions": "Lie on your back with knees bent and feet flat. Squeeze glutes to lift hips until shoulders, hips, and knees align.",
+    "aliases": "hip bridge, floor bridge",
+    "image_url": "/images/exercises/glute_bridge.webp",
+    "animation_url": "/images/exercises/glute_bridge.webp"
+  },
+  {
+    "slug": "standing-calf-raise",
+    "name": "Standing Calf Raise",
+    "category": "Legs",
+    "target_muscle": "Gastrocnemius & Soleus",
+    "secondary_muscles_json": [
+      "Ankle Stabilizers"
+    ],
+    "equipment": "Bodyweight",
+    "difficulty": "beginner",
+    "instructions": "Stand tall on a flat floor or step edge, rise smoothly onto the balls of your feet, pause 1 second at the top, lower slowly.",
+    "aliases": "calf raises, heel raises",
+    "image_url": "/images/exercises/calf_raise.webp",
+    "animation_url": "/images/exercises/calf_raise.webp"
+  },
+  {
+    "slug": "machine-leg-press",
+    "name": "Seated Leg Press",
+    "category": "Legs",
+    "target_muscle": "Quadriceps",
+    "secondary_muscles_json": [
+      "Glutes",
+      "Hamstrings"
+    ],
+    "equipment": "Machine",
+    "difficulty": "intermediate",
+    "instructions": "Place feet shoulder-width on the sled, unlock safety catches, lower until knees reach 90 degrees without lifting lower back, press evenly.",
+    "aliases": "leg press, machine squat",
+    "image_url": "/images/exercises/leg_press.webp",
+    "animation_url": "/images/exercises/leg_press.webp"
+  },
+  {
+    "slug": "push-up",
+    "name": "Standard Push-Up",
+    "category": "Chest",
+    "target_muscle": "Pectoralis Major",
+    "secondary_muscles_json": [
+      "Triceps",
+      "Anterior Deltoids",
+      "Core"
+    ],
+    "equipment": "Bodyweight",
+    "difficulty": "beginner",
+    "instructions": "Keep a rigid straight line from head to heels, hands slightly wider than shoulders. Lower chest close to floor and press up strongly.",
+    "aliases": "pushups, push up, press up",
+    "image_url": "/images/exercises/pushup.webp",
+    "animation_url": "/images/exercises/pushup.webp"
+  },
+  {
+    "slug": "barbell-bench-press",
+    "name": "Flat Barbell Bench Press",
+    "category": "Chest",
+    "target_muscle": "Pectoralis Major",
+    "secondary_muscles_json": [
+      "Anterior Deltoids",
+      "Triceps"
+    ],
+    "equipment": "Barbell",
+    "difficulty": "intermediate",
+    "instructions": "Retract shoulder blades into the bench, unrack barbell over mid-chest, lower smoothly to sternum with 45-degree elbows, press upward.",
+    "aliases": "bench press, chest press",
+    "image_url": "/images/exercises/bench_press.webp",
+    "animation_url": "/images/exercises/bench_press.webp"
+  },
+  {
+    "slug": "dumbbell-chest-press",
+    "name": "Dumbbell Chest Press",
+    "category": "Chest",
+    "target_muscle": "Pectoralis Major",
+    "secondary_muscles_json": [
+      "Triceps",
+      "Shoulders"
+    ],
+    "equipment": "Dumbbell",
+    "difficulty": "beginner",
+    "instructions": "Lie flat holding dumbbells at chest level, press weights smoothly upward until arms extend without locking shoulders forward.",
+    "aliases": "db bench press",
+    "image_url": "/images/exercises/dumbbell_chest_press.webp",
+    "animation_url": "/images/exercises/dumbbell_chest_press.webp"
+  },
+  {
+    "slug": "chair-tricep-dip",
+    "name": "Bench / Chair Tricep Dip",
+    "category": "Triceps",
+    "target_muscle": "Triceps Brachii",
+    "secondary_muscles_json": [
+      "Anterior Deltoids",
+      "Chest"
+    ],
+    "equipment": "Bodyweight",
+    "difficulty": "beginner",
+    "instructions": "Place hands on a sturdy bench behind you, slide hips forward off the edge, lower until elbows reach ~90 degrees, push back up.",
+    "aliases": "tricep dips, bench dips",
+    "image_url": "/images/exercises/tricep_dip.webp",
+    "animation_url": "/images/exercises/tricep_dip.webp"
+  },
+  {
+    "slug": "pull-up",
+    "name": "Overhand Pull-Up",
+    "category": "Back",
+    "target_muscle": "Latissimus Dorsi",
+    "secondary_muscles_json": [
+      "Biceps",
+      "Rhomboids",
+      "Core"
+    ],
+    "equipment": "Bodyweight",
+    "difficulty": "advanced",
+    "instructions": "Grip bar slightly wider than shoulders, engage shoulder blades down and back, pull chest smoothly toward the bar.",
+    "aliases": "pullups, chin ups",
+    "image_url": "/images/exercises/pullup.webp",
+    "animation_url": "/images/exercises/pullup.webp"
+  },
+  {
+    "slug": "lat-pulldown",
+    "name": "Wide-Grip Lat Pulldown",
+    "category": "Back",
+    "target_muscle": "Latissimus Dorsi",
+    "secondary_muscles_json": [
+      "Biceps",
+      "Rear Deltoids"
+    ],
+    "equipment": "Machine",
+    "difficulty": "beginner",
+    "instructions": "Sit secured under the thigh pad, pull the bar smoothly to your upper chest while squeezing your lats, control the return.",
+    "aliases": "cable pulldown, lat machine",
+    "image_url": "/images/exercises/lat_pulldown.webp",
+    "animation_url": "/images/exercises/lat_pulldown.webp"
+  },
+  {
+    "slug": "bent-over-barbell-row",
+    "name": "Bent-Over Barbell Row",
+    "category": "Back",
+    "target_muscle": "Rhomboids & Lats",
+    "secondary_muscles_json": [
+      "Erector Spinae",
+      "Biceps"
+    ],
+    "equipment": "Barbell",
+    "difficulty": "intermediate",
+    "instructions": "Hinge at hips ~45 degrees with flat spine, pull barbell toward lower ribcage squeezing shoulder blades together.",
+    "aliases": "barbell row, bent row",
+    "image_url": "/images/exercises/barbell_row.webp",
+    "animation_url": "/images/exercises/barbell_row.webp"
+  },
+  {
+    "slug": "romanian-deadlift",
+    "name": "Barbell Deadlift / RDL",
+    "category": "Back",
+    "target_muscle": "Posterior Chain & Hamstrings",
+    "secondary_muscles_json": [
+      "Glutes",
+      "Lower Back",
+      "Traps"
+    ],
+    "equipment": "Barbell",
+    "difficulty": "intermediate",
+    "instructions": "Keep bar close to shins and spine neutral. Hinge hips backward, then drive hips forward strongly to stand tall.",
+    "aliases": "deadlift, rdl",
+    "image_url": "/images/exercises/deadlift.webp",
+    "animation_url": "/images/exercises/deadlift.webp"
+  },
+  {
+    "slug": "band-seated-row",
+    "name": "Resistance Band Row",
+    "category": "Back",
+    "target_muscle": "Mid Back & Rhomboids",
+    "secondary_muscles_json": [
+      "Lats",
+      "Biceps"
+    ],
+    "equipment": "Resistance band",
+    "difficulty": "beginner",
+    "instructions": "Loop a resistance band securely around feet or an anchor, sit tall with chest up, pull elbows straight back squeezing mid-back.",
+    "aliases": "band row, resistance band back",
+    "image_url": "/images/exercises/band_row.webp",
+    "animation_url": "/images/exercises/band_row.webp"
+  },
+  {
+    "slug": "dumbbell-bicep-curl",
+    "name": "Dumbbell Bicep Curl",
+    "category": "Biceps",
+    "target_muscle": "Biceps Brachii",
+    "secondary_muscles_json": [
+      "Brachialis",
+      "Forearms"
+    ],
+    "equipment": "Dumbbell",
+    "difficulty": "beginner",
+    "instructions": "Keep elbows pinned smoothly near your ribs, curl dumbbells up toward shoulders without swinging the torso, lower slowly.",
+    "aliases": "bicep curls, arm curls, dumbbell curls",
+    "image_url": "/images/exercises/bicep_curl.webp",
+    "animation_url": "/images/exercises/bicep_curl.webp"
+  },
+  {
+    "slug": "overhead-shoulder-press",
+    "name": "Overhead Shoulder Press",
+    "category": "Shoulders",
+    "target_muscle": "Anterior & Medial Deltoids",
+    "secondary_muscles_json": [
+      "Triceps",
+      "Upper Chest",
+      "Core"
+    ],
+    "equipment": "Dumbbell",
+    "difficulty": "intermediate",
+    "instructions": "Brace abs and glutes, press weights straight overhead from shoulder height without excessive lower-back arching.",
+    "aliases": "shoulder press, overhead press, military press",
+    "image_url": "/images/exercises/shoulder_press.webp",
+    "animation_url": "/images/exercises/shoulder_press.webp"
+  },
+  {
+    "slug": "band-lateral-raise",
+    "name": "Resistance Band Lateral Raise",
+    "category": "Shoulders",
+    "target_muscle": "Medial Deltoids",
+    "secondary_muscles_json": [
+      "Upper Traps"
+    ],
+    "equipment": "Resistance band",
+    "difficulty": "beginner",
+    "instructions": "Stand on the center of a resistance band, raise arms smoothly out to the sides to shoulder height with soft elbows.",
+    "aliases": "lateral raises, side delts",
+    "image_url": "/images/exercises/lateral_raise.webp",
+    "animation_url": "/images/exercises/lateral_raise.webp"
+  },
+  {
+    "slug": "forearm-plank",
+    "name": "Forearm Plank Hold",
+    "category": "Core",
+    "target_muscle": "Transverse Abdominis",
+    "secondary_muscles_json": [
+      "Rectus Abdominis",
+      "Glutes",
+      "Shoulders"
+    ],
+    "equipment": "Bodyweight",
+    "difficulty": "beginner",
+    "instructions": "Support weight on forearms and toes, tuck pelvis slightly, brace abs tightly, hold straight body alignment without hip sag.",
+    "aliases": "plank, core hold, abs plank",
+    "image_url": "/images/exercises/plank.webp",
+    "animation_url": "/images/exercises/plank.webp"
+  },
+  {
+    "slug": "bicycle-crunch",
+    "name": "Abdominal Crunch",
+    "category": "Abs",
+    "target_muscle": "Rectus Abdominis",
+    "secondary_muscles_json": [
+      "Hip Flexors"
+    ],
+    "equipment": "Bodyweight",
+    "difficulty": "beginner",
+    "instructions": "Lie on back with knees bent, brace abs to curl shoulder blades slightly off the mat without pulling the neck.",
+    "aliases": "crunches, sit ups, ab crunch",
+    "image_url": "/images/exercises/crunch.webp",
+    "animation_url": "/images/exercises/crunch.webp"
+  },
+  {
+    "slug": "russian-twist",
+    "name": "Seated Russian Twist",
+    "category": "Abs",
+    "target_muscle": "Obliques",
+    "secondary_muscles_json": [
+      "Rectus Abdominis",
+      "Hip Flexors"
+    ],
+    "equipment": "Bodyweight",
+    "difficulty": "intermediate",
+    "instructions": "Sit with knees bent and torso leaned slightly back, rotate ribcage calmly left to right keeping spine long.",
+    "aliases": "oblique twist, russian twists",
+    "image_url": "/images/exercises/russian_twist.webp",
+    "animation_url": "/images/exercises/russian_twist.webp"
+  },
+  {
+    "slug": "mountain-climber",
+    "name": "Mountain Climber",
+    "category": "Core",
+    "target_muscle": "Core & Hip Flexors",
+    "secondary_muscles_json": [
+      "Shoulders",
+      "Cardio"
+    ],
+    "equipment": "Bodyweight",
+    "difficulty": "intermediate",
+    "instructions": "Hold a strong high-plank position and drive alternating knees swiftly toward the chest while keeping hips level.",
+    "aliases": "mountain climbers, plank run",
+    "image_url": "/images/exercises/mountain_climber.webp",
+    "animation_url": "/images/exercises/mountain_climber.webp"
+  },
+  {
+    "slug": "jumping-jacks",
+    "name": "Jumping Jacks",
+    "category": "Cardio",
+    "target_muscle": "Full Body Conditioning",
+    "secondary_muscles_json": [
+      "Calves",
+      "Shoulders",
+      "Heart Rate"
+    ],
+    "equipment": "Bodyweight",
+    "difficulty": "beginner",
+    "instructions": "Jump feet wide while raising arms smoothly overhead in an arc, then return softly to start in continuous rhythm.",
+    "aliases": "jumping jack, star jumps",
+    "image_url": "/images/exercises/jumping_jacks.webp",
+    "animation_url": "/images/exercises/jumping_jacks.webp"
+  },
+  {
+    "slug": "burpee",
+    "name": "Bodyweight Burpee",
+    "category": "Full body",
+    "target_muscle": "Full Body & Conditioning",
+    "secondary_muscles_json": [
+      "Chest",
+      "Quads",
+      "Core"
+    ],
+    "equipment": "Bodyweight",
+    "difficulty": "intermediate",
+    "instructions": "Squat down, place hands, step or jump back into plank, return feet to hands, and stand or jump cleanly.",
+    "aliases": "burpees, full body cardio",
+    "image_url": "/images/exercises/burpee.webp",
+    "animation_url": "/images/exercises/burpee.webp"
+  },
+  {
+    "slug": "brisk-jogging",
+    "name": "Outdoor Jog / Brisk Walk",
+    "category": "Cardio",
+    "target_muscle": "Cardiorespiratory System",
+    "secondary_muscles_json": [
+      "Legs",
+      "Calves"
+    ],
+    "equipment": "Bodyweight",
+    "difficulty": "beginner",
+    "instructions": "Maintain relaxed shoulders, upright posture, midfoot landing, and a conversational steady breathing pace.",
+    "aliases": "running, jogging, brisk walk",
+    "image_url": "/images/exercises/jogging.webp",
+    "animation_url": "/images/exercises/jogging.webp"
+  },
+  {
+    "slug": "stationary-cycling",
+    "name": "Stationary Cycling",
+    "category": "Cardio",
+    "target_muscle": "Quadriceps & Endurance",
+    "secondary_muscles_json": [
+      "Hamstrings",
+      "Calves"
+    ],
+    "equipment": "Machine",
+    "difficulty": "beginner",
+    "instructions": "Adjust seat height so your knee retains a slight 15-degree bend at the bottom pedal stroke; pedal smoothly.",
+    "aliases": "cycling, spin bike, cardio bike",
+    "image_url": "/images/exercises/cycling.webp",
+    "animation_url": "/images/exercises/cycling.webp"
+  },
+  {
+    "slug": "downward-facing-dog",
+    "name": "Downward Facing Dog (Adho Mukha)",
+    "category": "Yoga",
+    "target_muscle": "Hamstrings, Calves & Shoulders",
+    "secondary_muscles_json": [
+      "Spine",
+      "Core"
+    ],
+    "equipment": "Bodyweight",
+    "difficulty": "beginner",
+    "instructions": "Press palms evenly into the mat, lift hips toward the ceiling forming an inverted V, lengthen spine while softening knees if tight.",
+    "aliases": "downward dog, yoga stretch",
+    "image_url": "/images/exercises/downward_dog.webp",
+    "animation_url": "/images/exercises/downward_dog.webp"
+  },
+  {
+    "slug": "surya-namaskar",
+    "name": "Surya Namaskar (Sun Salutation)",
+    "category": "Yoga",
+    "target_muscle": "Full Body Mobility & Flow",
+    "secondary_muscles_json": [
+      "Core",
+      "Back",
+      "Hamstrings"
+    ],
+    "equipment": "Bodyweight",
+    "difficulty": "beginner",
+    "instructions": "Flow smoothly through 12 linked breath-coordinated postures to mobilize joints and warm the entire body.",
+    "aliases": "sun salutation, yoga flow",
+    "image_url": "/images/exercises/surya_namaskar.webp",
+    "animation_url": "/images/exercises/surya_namaskar.webp"
+  },
+  {
+    "slug": "cat-cow-mobility",
+    "name": "Spine & Hip Mobility Stretch",
+    "category": "Stretching",
+    "target_muscle": "Spine & Hip Flexors",
+    "secondary_muscles_json": [
+      "Lower Back",
+      "Shoulders"
+    ],
+    "equipment": "Bodyweight",
+    "difficulty": "beginner",
+    "instructions": "Cycle slowly between arched and rounded spine on all fours, coordinating inhales and exhales to relieve stiffness.",
+    "aliases": "stretching, mobility, cool down stretch",
+    "image_url": "/images/exercises/yoga_stretch.webp",
+    "animation_url": "/images/exercises/yoga_stretch.webp"
+  },
+  {
+    "slug": "burpee-hiit-intervals",
+    "name": "Burpee HIIT Intervals",
+    "category": "HIIT",
+    "target_muscle": "Full Body",
+    "secondary_muscles_json": [
+      "Quadriceps",
+      "Chest",
+      "Shoulders",
+      "Cardio"
+    ],
+    "equipment": "Bodyweight",
+    "difficulty": "intermediate",
+    "instructions": "Drop into a plank, perform a crisp push-up or step back, jump feet forward cleanly, and explode upward at steady pace.",
+    "aliases": "hiit burpees, metabolic conditioning",
+    "image_url": "/images/exercises/burpee.webp",
+    "animation_url": "/images/exercises/burpee.webp"
+  },
+  {
+    "slug": "thoracic-hip-mobility-flow",
+    "name": "Thoracic & Hip Mobility Flow",
+    "category": "Mobility",
+    "target_muscle": "Hips & Spine",
+    "secondary_muscles_json": [
+      "Shoulders",
+      "Hamstrings"
+    ],
+    "equipment": "Bodyweight",
+    "difficulty": "beginner",
+    "instructions": "Move deliberately from a deep runner lunge into a gentle thoracic rotation with steady nasal breathing.",
+    "aliases": "hip opener, mobility warm up",
+    "image_url": "/images/exercises/yoga_stretch.webp",
+    "animation_url": "/images/exercises/yoga_stretch.webp"
+  },
+  {
+    "slug": "dynamic-jumping-jack-warmup",
+    "name": "Dynamic Jumping Jack Warm-Up",
+    "category": "Warm-up",
+    "target_muscle": "Full Body",
+    "secondary_muscles_json": [
+      "Calves",
+      "Shoulders"
+    ],
+    "equipment": "Bodyweight",
+    "difficulty": "beginner",
+    "instructions": "Start with relaxed knees and gradually raise heart rate by swinging arms smoothly overhead while hopping feet wide.",
+    "aliases": "warmup jacks, prep cardio",
+    "image_url": "/images/exercises/jumping_jacks.webp",
+    "animation_url": "/images/exercises/jumping_jacks.webp"
+  },
+  {
+    "slug": "child-pose-hamstring-cooldown",
+    "name": "Child Pose & Hamstring Cooldown",
+    "category": "Cooldown",
+    "target_muscle": "Lower Back & Hamstrings",
+    "secondary_muscles_json": [
+      "Shoulders",
+      "Glutes"
+    ],
+    "equipment": "Bodyweight",
+    "difficulty": "beginner",
+    "instructions": "Exhale deeply while sitting hips back toward heels and reaching fingertips forward to relax muscles after training.",
+    "aliases": "recovery stretch, cool down",
+    "image_url": "/images/exercises/yoga_stretch.webp",
+    "animation_url": "/images/exercises/yoga_stretch.webp"
+  },
+  {
+    "slug": "kettlebell-goblet-thruster",
+    "name": "Kettlebell Goblet Squat to Press",
+    "category": "Functional",
+    "target_muscle": "Quadriceps & Shoulders",
+    "secondary_muscles_json": [
+      "Glutes",
+      "Core"
+    ],
+    "equipment": "Kettlebell",
+    "difficulty": "intermediate",
+    "instructions": "Perform a controlled goblet squat keeping elbows tucked, then drive smoothly through the heels to press the weight overhead.",
+    "aliases": "thruster, kettlebell complex",
+    "image_url": "/images/exercises/kettlebell.webp",
+    "animation_url": "/images/exercises/kettlebell.webp"
+  }
+]

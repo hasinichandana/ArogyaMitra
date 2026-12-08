@@ -1,0 +1,53 @@
+{
+  "mlflow_run_id": "35413867b07d433b9b0256ef4e7e67b4",
+  "tracking_uri": "file:///C:/Users/hasin/OneDrive/Desktop/ArogyaMithra/backend/mlruns",
+  "config": {
+    "base_model": "sentence-transformers/all-MiniLM-L6-v2",
+    "experiment_name": "arogyamitra-domain-embeddings",
+    "loss": "MultipleNegativesRankingLoss",
+    "epochs": 1,
+    "batch_size": 16,
+    "learning_rate": 2e-05,
+    "warmup_ratio": 0.1,
+    "max_seq_length": 128,
+    "val_fraction": 0.2,
+    "seed": 42,
+    "artifact_dir": "artifacts/all-minilm-arogyamitra-v1"
+  },
+  "dataset": {
+    "total_groups": 254,
+    "train_groups": 203,
+    "val_groups": 51,
+    "train_pairs": 582,
+    "val_pairs": 145,
+    "seed": 42,
+    "val_fraction": 0.2,
+    "sources": [
+      "app/data/food_data/foods.json",
+      "app/data/exercise_data/exercises.json"
+    ],
+    "effective_train_pairs": 582
+  },
+  "epoch_losses": [
+    0.0762
+  ],
+  "baseline_metrics": {
+    "recall_at_1": 0.9931,
+    "recall_at_5": 0.9931,
+    "mrr": 0.9937,
+    "mean_positive_cosine": 0.779
+  },
+  "finetuned_metrics": {
+    "recall_at_1": 1.0,
+    "recall_at_5": 1.0,
+    "mrr": 1.0,
+    "mean_positive_cosine": 0.8232
+  },
+  "deltas": {
+    "recall_at_1_delta": 0.0069,
+    "recall_at_5_delta": 0.0069,
+    "mrr_delta": 0.0063,
+    "final_train_loss": 0.0762
+  },
+  "artifact_path": "C:\\Users\\hasin\\OneDrive\\Desktop\\ArogyaMithra\\backend\\ml\\artifacts\\all-minilm-arogyamitra-v1"
+}

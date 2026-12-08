@@ -1,0 +1,13 @@
+{
+  "total_groups": 254,
+  "train_groups": 203,
+  "val_groups": 51,
+  "train_pairs": 582,
+  "val_pairs": 145,
+  "seed": 42,
+  "val_fraction": 0.2,
+  "sources": [
+    "app/data/food_data/foods.json",
+    "app/data/exercise_data/exercises.json"
+  ]
+}

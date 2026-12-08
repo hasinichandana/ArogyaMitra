@@ -1,0 +1,76 @@
+{
+  "title": "ArogyaMitra API & Runtime Overview",
+  "uid": "arogyamitra-overview",
+  "schemaVersion": 39,
+  "version": 1,
+  "refresh": "15s",
+  "time": { "from": "now-1h", "to": "now" },
+  "panels": [
+    {
+      "id": 1,
+      "title": "Backend Health",
+      "type": "stat",
+      "datasource": { "type": "prometheus", "uid": "Prometheus" },
+      "gridPos": { "h": 4, "w": 6, "x": 0, "y": 0 },
+      "targets": [
+        { "expr": "arogyamitra_app_up", "legendFormat": "Backend Up" }
+      ]
+    },
+    {
+      "id": 2,
+      "title": "API Request Rate (req/s)",
+      "type": "timeseries",
+      "datasource": { "type": "prometheus", "uid": "Prometheus" },
+      "gridPos": { "h": 8, "w": 9, "x": 6, "y": 0 },
+      "targets": [
+        {
+          "expr": "sum(rate(arogyamitra_http_requests_total[1m])) by (method, path)",
+          "legendFormat": "{{method}} {{path}}"
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "title": "HTTP Error Rate (4xx / 5xx)",
+      "type": "timeseries",
+      "datasource": { "type": "prometheus", "uid": "Prometheus" },
+      "gridPos": { "h": 8, "w": 9, "x": 15, "y": 0 },
+      "targets": [
+        {
+          "expr": "sum(rate(arogyamitra_http_errors_total[5m])) by (status_code, path)",
+          "legendFormat": "{{status_code}} {{path}}"
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "title": "API Latency P95 (seconds)",
+      "type": "timeseries",
+      "datasource": { "type": "prometheus", "uid": "Prometheus" },
+      "gridPos": { "h": 8, "w": 12, "x": 0, "y": 8 },
+      "targets": [
+        {
+          "expr": "histogram_quantile(0.95, sum(rate(arogyamitra_http_request_duration_seconds_bucket[5m])) by (le, path))",
+          "legendFormat": "p95 {{path}}"
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "title": "Process CPU & Memory Usage",
+      "type": "timeseries",
+      "datasource": { "type": "prometheus", "uid": "Prometheus" },
+      "gridPos": { "h": 8, "w": 12, "x": 12, "y": 8 },
+      "targets": [
+        {
+          "expr": "rate(process_cpu_seconds_total{job=\"arogyamitra-backend\"}[1m])",
+          "legendFormat": "CPU cores/sec"
+        },
+        {
+          "expr": "process_resident_memory_bytes{job=\"arogyamitra-backend\"} / 1048576",
+          "legendFormat": "Resident Memory (MiB)"
+        }
+      ]
+    }
+  ]
+}

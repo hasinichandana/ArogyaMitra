@@ -1,0 +1,11 @@
+apiVersion: 1
+
+providers:
+  - name: ArogyaMitra
+    orgId: 1
+    folder: ArogyaMitra
+    type: file
+    disableDeletion: false
+    updateIntervalSeconds: 15
+    options:
+      path: /etc/grafana/dashboards

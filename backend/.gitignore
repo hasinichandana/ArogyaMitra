@@ -1,0 +1,25 @@
+# Environments & Secrets
+.env
+.env.*
+!.env.example
+backend/fitmentor-cd819-firebase.json
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Database & Vector Stores
+*.db
+*.sqlite
+*.sqlite3
+vector_store_data/
+chroma_db/
+faiss_index/
+
+# Test & IDE
+.pytest_cache/
+.coverage
+htmlcov/
+.vscode/
+.idea/

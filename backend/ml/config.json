@@ -1,0 +1,13 @@
+{
+  "base_model": "sentence-transformers/all-MiniLM-L6-v2",
+  "experiment_name": "arogyamitra-domain-embeddings",
+  "loss": "MultipleNegativesRankingLoss",
+  "epochs": 2,
+  "batch_size": 16,
+  "learning_rate": 2e-5,
+  "warmup_ratio": 0.1,
+  "max_seq_length": 128,
+  "val_fraction": 0.2,
+  "seed": 42,
+  "artifact_dir": "artifacts/all-minilm-arogyamitra-v1"
+}
