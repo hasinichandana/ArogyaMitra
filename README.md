@@ -7,7 +7,10 @@ ArogyaMitra is a full-stack AI-powered fitness, Indian & regional nutrition, pos
 - **Backend:** **Render** (FastAPI + Gunicorn/Uvicorn Python Web Service built from `backend/`, configured via `render.yaml` / `backend/render.yaml`)
 
 ---
+## Development Link
+https://frontend-seven-alpha-zayhn5z3wf.vercel.app/
 
+---
 ## Architecture Overview
 
 - **Frontend (`frontend/`)**: React + Vite + Tailwind CSS SPA with email/password JWT authentication, MediaPipe Pose real-time exercise form analyzer, live Web Speech API + Whisper voice logging, barcode scanner (`@zxing/browser`), camera/photo nutrition scanner, `219` Indian & regional WebP food items, and `35` WebP exercise items.
